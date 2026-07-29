@@ -1,0 +1,45 @@
+symbol: "00631L"
+shares_per_lot: 1000        # 1 張 = 1000 股（換算真實金額）
+lots_per_buy: 1
+
+# 是否落地各階段資料（stages/00~03 parquet+csv）；false = 略過 stage 寫檔
+persist_stages: false
+
+# ── 資料來源（多來源可插拔）─────────────────────────────
+# finmind：線上真實資料；local_parquet/local_csv：本地檔；twse：證交所爬蟲
+data_source: "local_parquet"
+finmind:
+  base_url: "https://api.finmindtrade.com/api/v4/data"
+  dataset: "TaiwanStockPrice"
+  start_date: "2014-10-01"
+  token: ""                 # 選填；空字串走匿名額度
+local_parquet:
+  path: "data/00631L_K.parquet"    # 權威輸入來源（authoritative source）
+twse:
+  endpoint: "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY"
+  start_month: "2014-10"
+  as_of_month: "2026-07"
+  request_interval_sec: 5
+
+# ── 策略（可插拔）─────────────────────────────────────
+strategy:
+  type: "ma_threshold"      # 收盤 >= 移動平均 → 隔月開盤買；< → 隔月開盤全出清
+  indicator: "moving_average"
+  window: 12                # 12 個月 K 收盤價
+
+# ── 分割還原 ─────────────────────────────────────────
+corporate_actions: "config/corporate_actions.csv"
+split_alert_ratio: 0.2
+
+# ── 績效分析 ─────────────────────────────────────────
+performance:
+  periods_per_year: 12
+  risk_free_rate: 0.0       # 年化無風險利率（Sharpe 用）
+
+# ── 路徑 ─────────────────────────────────────────────
+paths:
+  raw_cache: "data/raw_monthly.parquet"
+  stages_dir: "output/stages"
+  output_csv: "output/00631L_backtest.csv"
+  metrics_json: "output/performance.json"
+  dashboard_html: "output/dashboard.html"

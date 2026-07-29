@@ -1,0 +1,66 @@
+{
+  "strategy": {
+    "total_invested": 11427700.0,
+    "total_realized_return": 9273320.0,
+    "final_holdings_lots": 180,
+    "final_portfolio_value": 15537320.0,
+    "net_profit": 4109620.0,
+    "roi": 0.3596,
+    "annualized_return_irr": 0.237,
+    "cagr_on_value": 0.0263,
+    "max_drawdown_amt": -214500.0,
+    "max_drawdown_ratio": -0.1852,
+    "trades": 5,
+    "win_rate": 0.6,
+    "sharpe": 0.862,
+    "years": 11.83
+  },
+  "verdict": "策略會賺錢：累積淨利 4,109,620 NT$、ROI 35.96%、年化(IRR) 23.70%；5 次賣出、勝率 60%、最大回撤 -18.5%。",
+  "trades_detail": [
+    {
+      "month": "2016-05",
+      "lots": 1,
+      "sell_price": 18.47,
+      "avg_cost_price": 20.0,
+      "pnl": -1530.0,
+      "return_pct": -0.0765,
+      "months_held": 1
+    },
+    {
+      "month": "2018-11",
+      "lots": 29,
+      "sell_price": 32.03,
+      "avg_cost_price": 31.41,
+      "pnl": 17870.0,
+      "return_pct": 0.0196,
+      "months_held": 29
+    },
+    {
+      "month": "2020-04",
+      "lots": 12,
+      "sell_price": 34.04,
+      "avg_cost_price": 43.29,
+      "pnl": -111030.0,
+      "return_pct": -0.2137,
+      "months_held": 12
+    },
+    {
+      "month": "2022-05",
+      "lots": 24,
+      "sell_price": 120.0,
+      "avg_cost_price": 103.17,
+      "pnl": 403840.0,
+      "return_pct": 0.1631,
+      "months_held": 24
+    },
+    {
+      "month": "2025-04",
+      "lots": 26,
+      "sell_price": 193.75,
+      "avg_cost_price": 176.13,
+      "pnl": 458150.0,
+      "return_pct": 0.1,
+      "months_held": 26
+    }
+  ]
+}
